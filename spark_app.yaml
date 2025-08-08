@@ -1,0 +1,32 @@
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata:
+  name: spark-test
+  namespace: default
+spec:
+  driver:
+    coreLimit: 1000m
+    cores: 1
+    labels:
+      version: 3.3.2
+    memory: 4g
+    serviceAccount: spark-serviceaccount
+  executor:
+    cores: 2
+    instances: 2
+    labels:
+      version: 3.3.2
+    memory: 4g
+  image: rileykkjpl/demo-spark:dev
+  imagePullPolicy: Always
+  mainApplicationFile: local:///usr/app/app.py
+  mode: cluster
+  pythonVersion: "3"
+  restartPolicy:
+    onFailureRetries: 10
+    onFailureRetryInterval: 10
+    onSubmissionFailureRetries: 10
+    onSubmissionFailureRetryInterval: 10
+    type: OnFailure
+  sparkVersion: 3.3.2
+  type: Python
